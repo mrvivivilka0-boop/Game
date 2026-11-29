@@ -885,6 +885,46 @@ html.ultra:not(.calm) #pg.on{animation:uxpg 1.3s cubic-bezier(.5,0,.15,1)}
 @keyframes uxsh{0%{transform:scaleX(0);opacity:1}40%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
 .uxwx .stmp{position:absolute;right:7vw;bottom:20vh;padding:.05em .3em;border:.9vmin solid #a3101b;color:#a3101b;font:400 clamp(34px,13vmin,110px)/1 'Ruslan Display',serif;rotate:-9deg;opacity:0;filter:url(#ink);animation:uxst .35s 5.35s cubic-bezier(.2,1.8,.4,1) both}
 @keyframes uxst{0%{opacity:0;transform:scale(2.6)}100%{opacity:.92;transform:scale(1)}}
+
+/* ===== v6: победа Киры — тише и чище: глаз → заголовок → имена ===== */
+.win.kira .wl{opacity:.3;animation:wspin 140s linear infinite}
+.win.kira .wfl{background:#8a1018;animation:kwf 1.4s ease-out both}
+@keyframes kwf{0%{opacity:.5}100%{opacity:0}}
+.win.kira::after{animation:none;opacity:.95}
+.win.kira .kcam{animation:none}
+.win.kira .kaura{animation:kaur 1.4s .3s ease-out forwards,kbr 4.5s 1.7s ease-in-out infinite}
+@keyframes kbr{0%,100%{opacity:.7}50%{opacity:1}}
+.win.kira .wt::before,.win.kira .wt::after{display:none}
+.win.kira .wt{animation:ktin 1.4s 1.5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ktin{from{opacity:0;transform:scale(1.14)}}
+.win.kira .kry{animation-delay:5s}
+
+/* ===== v6: выбор — «имя вписано» (багровая плашка, дыхание, вспышка при выборе) ===== */
+button.sel{--hs:#e6e3d9;filter:drop-shadow(3px 3px 0 var(--hs)) drop-shadow(0 0 9px #d4121f55);
+  text-shadow:0 1px 0 #3a0409,0 0 6px #0006;animation:selflash .6s ease-out,selglow 4s .6s ease-in-out infinite}
+:where(.paper,.rqi) button.sel{--hs:#0b0b0a}
+button.sel::after{background:linear-gradient(var(--tick),var(--tick)) 11px 50%/3px 48% no-repeat,
+  linear-gradient(104deg,#ffffff24 0,#0000 24%),
+  radial-gradient(130% 150% at 22% 8%,#d4121f 0,#a3101b 42%,#4a050c 100%)}
+@keyframes selflash{0%{filter:drop-shadow(3px 3px 0 var(--hs)) drop-shadow(0 0 26px #ff2a36) brightness(1.8)}100%{filter:drop-shadow(3px 3px 0 var(--hs)) drop-shadow(0 0 9px #d4121f55) brightness(1)}}
+@keyframes selglow{0%,100%{filter:drop-shadow(3px 3px 0 var(--hs)) drop-shadow(0 0 8px #d4121f44)}50%{filter:drop-shadow(3px 3px 0 var(--hs)) drop-shadow(0 0 16px #d4121fb0)}}
+html.calm button.sel{animation:none}
+
+/* ===== v6: клик — чернила впитываются и темнеют ===== */
+.v4b{background:radial-gradient(circle at 38% 34%,#c4101b,#8a0c15 46%,#2e0307 100%)}
+@keyframes v4b{0%{transform:scale(.15);opacity:1}16%{transform:scale(1.12)}32%{transform:scale(1);opacity:.95}65%{opacity:.7;filter:brightness(.6)}100%{transform:scale(1.04);opacity:0;filter:brightness(.35)}}
+.v4b{animation-duration:2.2s}
+.rip{background:#d4121f;opacity:.8;animation-duration:.5s}
+/* ===== v7 · УЛЬТРА: темнота и фонарь. Мир тёмный, видно только то, что в луче ===== */
+html.ultra:not(.calm) #v4l{z-index:70;
+  background:
+    radial-gradient(circle 24vmax at var(--lx,50%) var(--ly,42%),#ffd08a22,#ffd08a0e 46%,#0000 100%),
+    radial-gradient(circle 46vmax at var(--lx,50%) var(--ly,42%),#0000 0,#0000 9%,#00000014 18%,#00000048 30%,#00000088 44%,#000000bc 60%,#000000dc 78%,#000000ee 100%);
+  animation:lampfl 6s infinite}
+@keyframes lampfl{0%,100%{opacity:1}38%{opacity:.97}40%{opacity:.88}42%{opacity:1}44%{opacity:.93}47%{opacity:1}74%{opacity:.96}}
+/* старая виньетка не складывается с лучом в чёрную яму */
+html.ultra:not(.calm) #lt{background:radial-gradient(ellipse at 50% 42%,#0000 30%,#0003 62%,#0007 100%)}
+html.ultra:not(.calm) #gr{opacity:.12}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><filter id="rough" x="-10%" y="-25%" width="120%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="9"/></filter><filter id="scr" x="-5%" y="-12%" width="110%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="7" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".02 .9" numOctaves="1" seed="11" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 -10.7" result="l"/><feComposite in="d" in2="l" operator="out"/></filter><filter id="ink" x="-3%" y="-8%" width="106%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" result="d"/><feGaussianBlur in="d" stdDeviation=".45" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="2.6" intercept="-.55"/></feComponentTransfer></filter><filter id="mis" x="-8%" y="-15%" width="120%" height="135%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 .36  0 0 0 0 .03  0 0 0 0 .06  0 0 0 1 0" result="r"/><feOffset in="r" dx="-3" dy="1.5" result="ro"/><feMerge><feMergeNode in="ro"/><feMergeNode in="SourceGraphic"/></feMerge></filter><symbol id="ap" viewBox="0 0 100 110"><defs><radialGradient id="ag" cx=".35" cy=".35"><stop offset="0" stop-color="#e0303a"/><stop offset="1" stop-color="#5c0710"/></radialGradient><mask id="bt"><rect width="100" height="110" fill="#fff"/><circle cx="93" cy="40" r="15"/></mask></defs><path mask="url(#bt)" fill="url(#ag)" d="M50 32C34 18 8 26 10 58c2 26 20 48 36 46 3 0 5-2 8-2s5 2 8 2c16 2 34-20 34-46 0-28-26-36-46-26z"/><path d="M50 32c0-12 4-20 12-26" stroke="#3a2a14" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M56 14c8-8 20-6 24 0-8 6-18 6-24 0z" fill="#1d3a1a"/><path d="M22 52c0-10 6-16 12-18" stroke="#fff3" stroke-width="4" fill="none" stroke-linecap="round"/></symbol><symbol id="ey" viewBox="0 0 120 60"><path d="M4 30C30 2 90 2 116 30 90 58 30 58 4 30Z" fill="#0a0504" stroke="#c1121f" stroke-width="3"/><circle cx="60" cy="30" r="17" fill="#d4121f"/><ellipse cx="60" cy="30" rx="5" ry="15" fill="#000"/><circle cx="54" cy="23" r="3" fill="#fff8"/></symbol></svg>
 <button id="sb" onclick="toggleSnd()">Музыка: выкл</button><div id="tl"><button id="fs" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">Экран</button><button id="gqb" onclick="gqShow()">Графика</button></div><div id="gr"></div><div id="mn"></div><div id="rn"></div><div id="fg"></div><div id="fg2"></div><div id="lt"></div><div id="pg"></div><div id="sl"></div><div id="gh" hidden></div><main id="app"></main><div id="tb" hidden><i id="tbf"></i><span id="tbn"></span></div>
@@ -1739,11 +1779,11 @@ const LFX=()=>`<div class=sky></div><div class=dwn></div><div class=sun></div><d
 <svg class=ret viewBox="0 0 120 120"><circle cx=60 cy=60 r=44 /><circle cx=60 cy=60 r=30 stroke-dasharray="5 7" /><path d="M60 2v28M60 90v28M2 60h28M90 60h28" /><circle cx=60 cy=60 r=2.6 /></svg>
 <div class=pcol><div class=wL>L</div><svg class=wcuf viewBox="0 0 240 104"><g class=cl><circle cx=50 cy=52 r=30 /><rect x=78 y=40 width=26 height=24 rx=4 /><circle class=kh cx=91 cy=52 r=3.4 /></g><g class=chk><ellipse cx=110 cy=52 rx=9 ry=5.2 /><ellipse cx=120 cy=52 rx=9 ry=5.2 /><ellipse cx=130 cy=52 rx=9 ry=5.2 /></g><g class=cr><circle cx=190 cy=52 r=30 /><rect x=136 y=40 width=26 height=24 rx=4 /><circle class=kh cx=149 cy=52 r=3.4 /></g></svg><div class=wst>КИРА ПОЙМАН</div><div class=ws>Справедливость восторжествовала</div></div>
 ${[...Array(16)].map((_,k)=>`<i class=cube style="left:${4+k*6}%;animation-delay:${(5.6+(k*37%10)/3).toFixed(2)}s"></i>`).join('')}<div class=wfl></div>`;
-const KFX=dead=>`<div class=wl></div><div class=wfl></div><div class=kfog></div><div class=kcam>${[...Array(8)].map((_,k)=>`<svg class=kap viewBox="0 0 100 110" style="left:${6+k*12}%;animation-duration:${7+(k*5%4)*1.6}s;animation-delay:${(k*.9%5).toFixed(1)}s;--r:${(k%2?1:-1)*(120+k*25)}deg"><use href="#ap"/></svg>`).join('')}${[...Array(16)].map((_,k)=>`<i class=kem style="left:${(k*37+9)%97}%;--dx:${((k%5)-2)*18}px;--z:${(2+(k%4)*.7).toFixed(1)}px;animation-delay:${(k*.55%4).toFixed(1)}s;animation-duration:${(5+(k*7%5)).toFixed(1)}s"></i>`).join('')}<div class=kex><div class=kaura></div><svg class=weye viewBox="0 0 120 60"><use href="#ey"/></svg></div><div class=wt data-t="НОВЫЙ МИР">НОВЫЙ МИР</div><div class=ws>Кира победил</div><div class=wn>${(dead||[]).map((n,k)=>`<span style="animation-delay:${2.6+k*.5}s">${esc(n)}</span>`).join('')}</div></div><i class=kring></i><i class="kring k2"></i><div class=kfl></div><div class=kry>Хе-хе-хе…</div>${LB}`;
+const KFX=dead=>`<div class=wl></div><div class=wfl></div><div class=kfog></div><div class=kcam><div class=kex><div class=kaura></div><svg class=weye viewBox="0 0 120 60"><use href="#ey"/></svg></div><div class=wt data-t="НОВЫЙ МИР">НОВЫЙ МИР</div><div class=ws>Кира победил</div><div class=wn>${(dead||[]).map((n,k)=>`<span style="animation-delay:${2.6+k*.5}s">${esc(n)}</span>`).join('')}</div></div><div class=kry>Хе-хе-хе…</div>${LB}`;
 function endFx(w,dead){const e=$('win');if(!e)return;ET.forEach(clearTimeout);ET=[];const at=(ms,f)=>ET.push(setTimeout(f,ms));
  e.className='win '+w;e.hidden=false;e.classList.remove('out');e.innerHTML=w=='kira'?KFX(dead):LFX();
  hit();
- if(w=='kira'){at(1400,()=>{hit();sfx('thunder')})}
+ if(w=='kira'){at(1500,()=>sfx('thunder'))}
  else{at(3500,()=>sfx('thunder'));at(3800,hit);at(5200,()=>{sfx('clank');hit()})}
  const close=()=>{ET.forEach(clearTimeout);ET=[];e.classList.add('out');setTimeout(()=>{if(e.classList.contains('out')){e.hidden=true;e.innerHTML=''}},1300)};
  at(w=='kira'?13500:15000,close);e.onclick=close}
@@ -1816,12 +1856,12 @@ draw();if(HC)jn();
  /* лампа: затемнение по краям, световое пятно плавно идёт за пальцем и возвращается в центр */
  const L=mk('');L.id='v4l';let tx=50,ty=42,cx=50,cy=42,idle=0,run=0;
  const lp=()=>{cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;if(Date.now()-idle>3500){tx=50;ty=42}L.style.setProperty('--lx',cx.toFixed(1)+'%');L.style.setProperty('--ly',cy.toFixed(1)+'%');if(Math.abs(tx-cx)+Math.abs(ty-cy)>.2||Date.now()-idle<3600)requestAnimationFrame(lp);else run=0};
- addEventListener('pointermove',e=>{if(lite())return;tx=e.clientX/innerWidth*100;ty=e.clientY/innerHeight*100;idle=Date.now();if(!run){run=1;requestAnimationFrame(lp)}},{passive:true});
+ const mv=e=>{if(lite())return;tx=e.clientX/innerWidth*100;ty=e.clientY/innerHeight*100;idle=Date.now();if(!run){run=1;requestAnimationFrame(lp)}};addEventListener('pointermove',mv,{passive:true});addEventListener('pointerdown',mv,{passive:true});
  /* всплеск чернил: неровная клякса, кольцо и брызги в разные стороны */
  const splat=(x,y)=>{const k=14,pts=[];for(let i=0;i<k;i++){const a=i/k*6.283,r=rnd(.55,1)*(i%2?.78:1);pts.push((50+50*r*Math.cos(a)).toFixed(1)+'% '+(50+50*r*Math.sin(a)).toFixed(1)+'%')}
   let h='<i class=v4r></i><i class=v4b style="clip-path:polygon('+pts.join(',')+');rotate:'+(rnd(0,360)|0)+'deg"></i>';
   for(let i=0,n=lite()?5:Math.round(rnd(9,14));i<n;i++){const w=rnd(3,9);h+='<i class=v4d style="--a:'+(rnd(0,360)|0)+'deg;--d:'+(rnd(24,90)|0)+'px;width:'+w.toFixed(1)+'px;height:'+(w*.7).toFixed(1)+'px;animation-delay:'+rnd(0,.06).toFixed(2)+'s"></i>'}
-  const s=mk('v4s',h);s.style.left=x+'px';s.style.top=y+'px';setTimeout(()=>s.remove(),1400)};
+  const s=mk('v4s',h);s.style.left=x+'px';s.style.top=y+'px';setTimeout(()=>s.remove(),2500)};
  /* чернильная клякса и лёгкая вибрация при нажатии */
  addEventListener('pointerdown',e=>{if(off())return;splat(e.clientX,e.clientY);
   try{if(navigator.vibrate&&e.target.closest&&e.target.closest('button'))navigator.vibrate(12)}catch(x){}},{passive:true});
