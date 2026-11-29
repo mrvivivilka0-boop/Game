@@ -925,6 +925,48 @@ html.ultra:not(.calm) #v4l{z-index:70;
 /* старая виньетка не складывается с лучом в чёрную яму */
 html.ultra:not(.calm) #lt{background:radial-gradient(ellipse at 50% 42%,#0000 30%,#0003 62%,#0007 100%)}
 html.ultra:not(.calm) #gr{opacity:.12}
+/* ===== v8 · фонарь светлее; клики на «Ультре» (их перебивали ультра-правила кнопок); финалы ===== */
+html.ultra:not(.calm) #v4l{
+  background:
+    radial-gradient(circle 26vmax at var(--lx,50%) var(--ly,42%),#ffd08a22,#ffd08a0e 46%,#0000 100%),
+    radial-gradient(circle 58vmax at var(--lx,50%) var(--ly,42%),#0000 0,#0000 12%,#00000010 22%,#00000036 34%,#0000006a 48%,#00000098 62%,#000000b4 80%,#000000c4 100%)}
+
+/* выбранная кнопка: ультра-правила специфичнее, поэтому повторяем селекторы */
+html.ultra:not(.xo-tx) button.sel::after{background:linear-gradient(var(--tick),var(--tick)) 11px 50%/3px 48% no-repeat,
+  linear-gradient(104deg,#ffffff26 0,#0000 24%),
+  radial-gradient(130% 150% at 22% 8%,#d4121f 0,#a3101b 42%,#4a050c 100%)}
+html.ultra:not(.xo-tx) button.sel{text-shadow:0 1px 0 #3a0409,0 0 7px #0007}
+/* касание: тёплый свет вспыхивает в темноте, кровь поверх луча */
+html.ultra:not(.calm) .v4s{z-index:75}
+html.ultra:not(.calm) .v4r{display:block;width:150px;height:150px;left:-75px;top:-75px;border:0;
+  background:radial-gradient(circle,#ffcf8a66,#d4121f2a 42%,#0000 70%);animation:v4bloom .9s ease-out forwards}
+@keyframes v4bloom{from{transform:scale(.25);opacity:1}to{transform:scale(1.5);opacity:0}}
+
+/* победа Киры (ультра): без бури страниц и скоростных линий — тихие перья и вертикальные строки */
+.win.kira .uxwx::before{animation:uxfl2 1s ease-out forwards}
+@keyframes uxfl2{0%{opacity:.3}100%{opacity:0}}
+.uxwx .wpl{animation:none;opacity:.9}
+.uxwx .vt{opacity:.5}
+
+/* победа L (ультра): без красной вспышки и без «ЗАКРЫТО»; вместо этого — утро: свет сквозь жалюзи, пыль, туман */
+.win.peace .uxwx::before{display:none}
+.uxwx .lbl{position:absolute;right:-25%;top:-18%;width:135%;height:135%;rotate:-18deg;transform-origin:100% 0;
+  background:repeating-linear-gradient(180deg,#0000 0 30px,#ffedc84a 30px 64px);
+  -webkit-mask:linear-gradient(270deg,#000 0,#0000 78%);mask:linear-gradient(270deg,#000 0,#0000 78%);
+  opacity:0;animation:lblk 9.4s linear forwards,lbld 16s ease-in-out infinite alternate}
+@keyframes lblk{0%,52%{opacity:0}100%{opacity:.75}}
+@keyframes lbld{to{transform:translate(-3%,2.5%)}}
+.uxwx .lgl{position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 100% 0,#ffe9bd70,#ffe9bd22 45%,#0000 75%);opacity:0;animation:lblk 9.4s linear forwards}
+.uxwx .lms{position:absolute;left:-20%;right:-20%;bottom:-4%;height:42%;
+  background:radial-gradient(ellipse 30% 55% at 20% 70%,#aab4c455,#0000),radial-gradient(ellipse 34% 50% at 55% 80%,#aab4c44a,#0000),radial-gradient(ellipse 28% 52% at 85% 65%,#aab4c44a,#0000);
+  animation:lmsk 9.4s linear both,lmsd 40s ease-in-out infinite alternate}
+@keyframes lmsk{0%{opacity:.9}55%{opacity:.8}100%{opacity:.25}}
+@keyframes lmsd{to{transform:translateX(8%)}}
+.uxwx .dm{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:#ffe2a0;box-shadow:0 0 6px #ffd98a;opacity:0;animation:dmk var(--t) ease-in-out var(--d) infinite}
+@keyframes dmk{0%{opacity:0;transform:translate(0,0)}20%{opacity:.75}80%{opacity:.5}100%{opacity:0;transform:translate(var(--dx),-14vh)}}
+/* перья Киры: мелкие, тёмные, дальние чуть размыты, плавно качаются вниз */
+.win.kira .uxwx .fe{animation-name:kfe}
+@keyframes kfe{0%{transform:translate(0,-8vh) rotate(-20deg);opacity:0}8%{opacity:var(--o)}25%{transform:translate(-16px,24vh) rotate(18deg)}50%{transform:translate(14px,52vh) rotate(-16deg)}75%{transform:translate(-12px,80vh) rotate(14deg);opacity:var(--o)}100%{transform:translate(8px,110vh) rotate(-10deg);opacity:0}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><filter id="rough" x="-10%" y="-25%" width="120%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="9"/></filter><filter id="scr" x="-5%" y="-12%" width="110%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="7" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".02 .9" numOctaves="1" seed="11" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 -10.7" result="l"/><feComposite in="d" in2="l" operator="out"/></filter><filter id="ink" x="-3%" y="-8%" width="106%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" result="d"/><feGaussianBlur in="d" stdDeviation=".45" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="2.6" intercept="-.55"/></feComponentTransfer></filter><filter id="mis" x="-8%" y="-15%" width="120%" height="135%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 .36  0 0 0 0 .03  0 0 0 0 .06  0 0 0 1 0" result="r"/><feOffset in="r" dx="-3" dy="1.5" result="ro"/><feMerge><feMergeNode in="ro"/><feMergeNode in="SourceGraphic"/></feMerge></filter><symbol id="ap" viewBox="0 0 100 110"><defs><radialGradient id="ag" cx=".35" cy=".35"><stop offset="0" stop-color="#e0303a"/><stop offset="1" stop-color="#5c0710"/></radialGradient><mask id="bt"><rect width="100" height="110" fill="#fff"/><circle cx="93" cy="40" r="15"/></mask></defs><path mask="url(#bt)" fill="url(#ag)" d="M50 32C34 18 8 26 10 58c2 26 20 48 36 46 3 0 5-2 8-2s5 2 8 2c16 2 34-20 34-46 0-28-26-36-46-26z"/><path d="M50 32c0-12 4-20 12-26" stroke="#3a2a14" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M56 14c8-8 20-6 24 0-8 6-18 6-24 0z" fill="#1d3a1a"/><path d="M22 52c0-10 6-16 12-18" stroke="#fff3" stroke-width="4" fill="none" stroke-linecap="round"/></symbol><symbol id="ey" viewBox="0 0 120 60"><path d="M4 30C30 2 90 2 116 30 90 58 30 58 4 30Z" fill="#0a0504" stroke="#c1121f" stroke-width="3"/><circle cx="60" cy="30" r="17" fill="#d4121f"/><ellipse cx="60" cy="30" rx="5" ry="15" fill="#000"/><circle cx="54" cy="23" r="3" fill="#fff8"/></symbol></svg>
 <button id="sb" onclick="toggleSnd()">Музыка: выкл</button><div id="tl"><button id="fs" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">Экран</button><button id="gqb" onclick="gqShow()">Графика</button></div><div id="gr"></div><div id="mn"></div><div id="rn"></div><div id="fg"></div><div id="fg2"></div><div id="lt"></div><div id="pg"></div><div id="sl"></div><div id="gh" hidden></div><main id="app"></main><div id="tb" hidden><i id="tbf"></i><span id="tbn"></span></div>
@@ -1934,7 +1976,8 @@ draw();if(HC)jn();
  const shade=()=>{if(!ok('ph')||(B.dataset.p=='home'&&Math.random()<.6))return;const e=sub('uxh',GH);e.style[Math.random()<.5?'left':'right']=R(0,5)+'vw';setTimeout(()=>e.remove(),4400)};
  const arch=p=>{const w=document.createElement('div');w.className='ux uxar';B.appendChild(w);setTimeout(()=>w.remove(),1450);if(['vote','arrest','result','end'].includes(p)){const c=document.createElement('div');c.className='ux uxsc';let h='';for(let k=0;k<7;k++){const r=k%2;h+=`<i style="--y:${R(8,88).toFixed(0)}%;--h:${R(5,13).toFixed(0)}px;--w:${R(70,100).toFixed(0)}%;--o:${r?'100% 50%':'0 50%'};${r?'left:auto;right:0;':''}animation-delay:${(k*.045).toFixed(2)}s"></i>`}c.innerHTML=h;B.appendChild(c);setTimeout(()=>c.remove(),1000)}};
   const FE='<svg class="fe" viewBox="0 0 22 60"><path d="M11 4C20 14 21 34 12 56 10 42 1 32 2 18 3 12 7 7 11 4z" fill="#1c0f14" stroke="#8a1018" stroke-width=".9"/><path d="M11 4L12 56" stroke="#b01a24" stroke-width=".7" fill="none"/></svg>',vtx=(t,c,d)=>`<div class="vt ${c}">${[...t].map((ch,k)=>`<span style="animation-delay:${(d+k*.09).toFixed(2)}s">${esc(ch)}</span>`).join('')}</div>`;
- const wk=()=>{let h='<i class="sl"></i>';for(let i=0;i<14;i++)h+=`<i class="pp" style="--x:${R(-4,92)|0}%;--w:${R(15,26)|0}vmin;--t:${R(5,8).toFixed(1)}s;--d:${R(0,4.5).toFixed(1)}s;--dx:${R(-30,30)|0}vw;--r:${R(-40,40)|0}deg"></i>`;for(let i=0;i<10;i++)h+=FE.replace('<svg class="fe"',`<svg class="fe" style="left:${R(0,96)|0}%;width:${R(16,32)|0}px;animation-duration:${R(5,9).toFixed(1)}s;animation-delay:${R(0,6).toFixed(1)}s"`);return h+vtx('Новый мир. Новый бог. Иного пути нет.','vl',2.2)+vtx('Тетрадь не прощает. Кто следующий?','vr',3)+'<i class="wpl"></i>'},wp=()=>'<i class="wfc"></i><i class="wsl" style="left:-10%;--a:-14deg"></i><i class="wsl" style="left:50%;--a:12deg"></i><i class="slash"></i><div class="stmp">ЗАКРЫТО</div>';
+ const wk=()=>{let h='';for(let i=0;i<6;i++)h+=FE.replace('<svg class="fe"',`<svg class="fe" style="left:${R(6,92)|0}%;width:${R(7,12)|0}px;--o:${R(.3,.6).toFixed(2)};${i%2?'filter:blur(1.2px);':''}animation-duration:${R(14,20).toFixed(1)}s;animation-delay:${R(1,9).toFixed(1)}s"`);return h+vtx('Новый мир. Новый бог. Иного пути нет.','vl',2.6)+vtx('Тетрадь не прощает. Кто следующий?','vr',3.4)+'<i class="wpl"></i>'},
+ wp=()=>{let h='<i class="wfc"></i><i class="wsl" style="left:-10%;--a:-14deg"></i><i class="wsl" style="left:50%;--a:12deg"></i><i class="slash"></i><i class="lms"></i><i class="lbl"></i><i class="lgl"></i>';for(let i=0;i<14;i++)h+=`<i class="dm" style="--x:${R(38,98)|0}%;--y:${R(10,82)|0}%;--s:${R(2,4.5).toFixed(1)}px;--t:${R(9,15).toFixed(1)}s;--d:${R(5.2,11).toFixed(1)}s;--dx:${R(-28,28)|0}px"></i>`;return h};
  const uxExtra=()=>{let lp=B.dataset.p;new MutationObserver(()=>{const p=B.dataset.p;if(p===lp)return;lp=p;if(ok('ph'))arch(p)}).observe(B,{attributes:true,attributeFilter:['data-p']});
   const W=document.getElementById('win');if(W)new MutationObserver(()=>{if(W.hidden||!ok('ph')||W.querySelector('.uxwx'))return;const k=W.classList.contains('kira')?1:W.classList.contains('peace')?2:0;if(!k)return;const d=document.createElement('div');d.className='uxwx';d.innerHTML=k==1?wk():wp();W.appendChild(d)}).observe(W,{attributes:true,childList:true})};
  const loop=(fn,d)=>{const t=()=>{try{fn()}catch(e){console.error(e)}setTimeout(t,d()*1000)};setTimeout(t,d()*1000)};
