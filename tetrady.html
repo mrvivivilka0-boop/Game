@@ -1003,10 +1003,12 @@ html.lxon,html.lxon body{background:#16030a!important;overflow:hidden!important}
 #lx .L b{display:block;font-weight:400;visibility:hidden}
 #lx .L i{position:absolute;inset:0;font-style:normal;color:#fff;text-shadow:-.03em 0 #b3101c,.03em .02em #000;filter:url(#scr)}
 #lx .L i span{display:block;font:inherit}
-#lx .L .a{clip-path:polygon(0 0,76% 0,24% 100%,0 100%);animation:lxl 6s 1.62s cubic-bezier(.15,.8,.25,1) forwards}
-#lx .L .c{clip-path:polygon(76% 0,100% 0,100% 100%,24% 100%);animation:lxr 6s 1.62s cubic-bezier(.15,.8,.25,1) forwards}
-@keyframes lxl{30%{transform:translate(-12vmin,3vmin) rotate(-8deg);opacity:.42}100%{transform:translate(-17vmin,9vmin) rotate(-14deg);opacity:.1}}
-@keyframes lxr{30%{transform:translate(12vmin,-3vmin) rotate(7deg);opacity:.42}100%{transform:translate(17vmin,-9vmin) rotate(13deg);opacity:.1}}
+#lx .L .a{clip-path:polygon(0 0,76% 0,24% 100%,0 100%);animation:lxl 6s 1.62s cubic-bezier(.15,.8,.25,1) forwards,lxlv 3.8s 3.2s ease-in-out infinite alternate}
+#lx .L .c{clip-path:polygon(76% 0,100% 0,100% 100%,24% 100%);animation:lxr 6s 1.62s cubic-bezier(.15,.8,.25,1) forwards,lxlv2 4.4s 3.6s ease-in-out infinite alternate}
+@keyframes lxl{30%{transform:translate(-12vmin,3vmin) rotate(-8deg);opacity:.42}100%{transform:translate(-17vmin,9vmin) rotate(-14deg);opacity:.55}}
+@keyframes lxr{30%{transform:translate(12vmin,-3vmin) rotate(7deg);opacity:.42}100%{transform:translate(17vmin,-9vmin) rotate(13deg);opacity:.55}}
+@keyframes lxlv{from{translate:0 0;rotate:0deg}to{translate:.7vmin -3.4vmin;rotate:2.2deg}}
+@keyframes lxlv2{from{translate:0 0;rotate:0deg}to{translate:-.7vmin -4vmin;rotate:-2deg}}
 #lx .gap{position:absolute;left:50%;top:-30%;width:.034em;height:160%;margin-left:-.017em;background:linear-gradient(#0000,#ff2a36 20%,#fff 50%,#ff2a36 80%,#0000);box-shadow:0 0 .12em .03em #e0141f;transform:rotate(15.5deg) scaleY(0);opacity:0;animation:lxgap .85s 1.5s ease-out forwards;font-size:inherit}
 @keyframes lxgap{0%{transform:rotate(15.5deg) scaleY(0);opacity:1}30%{transform:rotate(15.5deg) scaleY(1);opacity:1}100%{transform:rotate(15.5deg) scaleY(1);opacity:0}}
 #lx .fl,#lx .fr{position:absolute;inset:0;pointer-events:none;opacity:0}
@@ -1029,10 +1031,11 @@ html.lowfx #lx .rg,#lx.lite1 .rg,html.lowfx #lx .sl,#lx.lite1 .sl{box-shadow:non
 html.lowfx2 #lx .sl,#lx.lite2 .sl,html.calm #lx .rg,html.calm #lx .sl{display:none}
 /* ===== графика сцены «L выбыл»: Ультра / Высокая (по умолчанию) / Средняя (lowfx) / Низкая (lowfx2) / Минимум (calm); lite1/lite2 включаются сами, если сцена тормозит ===== */
 #lx .em,#lx .scn{display:none}
+#lx .scn::before,#lx .scn::after{content:none}
 /* УЛЬТРА: искры, строки ЭЛТ, хроматика и «удар» на крупных словах */
 html.ultra:not(.lowfx) #lx .em{display:block;position:absolute;bottom:-4vh;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#ff3340;box-shadow:0 0 8px 2px #d4121f;opacity:0;pointer-events:none;animation:lxem var(--d) var(--w) linear infinite}
 @keyframes lxem{0%{opacity:0;transform:translate(0,0)}12%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),-108vh)}}
-html.ultra:not(.lowfx) #lx .scn{display:block;position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(#0000 0 2px,#0003 2px 3px);opacity:.55}
+html.ultra:not(.lowfx) #lx .scn{display:block;position:absolute;inset:0;max-width:none;margin:0;border:0;box-shadow:none;transform:none;pointer-events:none;z-index:2;background:repeating-linear-gradient(#0000 0 2px,#0003 2px 3px);opacity:.55}
 /* СРЕДНЯЯ: без искажающего SVG-фильтра, без вращения лучей, без точечной сетки и тяжёлой тени */
 html.lowfx #lx .L i,html.lowfx #lx .st span,#lx.lite1 .L i,#lx.lite1 .st span{filter:none}
 html.lowfx #lx .sp,#lx.lite1 .sp{animation:none}
