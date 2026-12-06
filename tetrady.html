@@ -1102,15 +1102,15 @@ window.MUSIC_DATA={main:"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAA
 /* ЧАСЫ: пока играет ролик, Date.now() замирает (таймеры дня, хода, голосования, ботов и хозяина стоят), потом идёт дальше без скачка */
 var _DN=Date.now.bind(Date),FZS=0,FZA=0;Date.now=()=>(FZS||_DN())-FZA;
 function clkFreeze(){if(!FZS)FZS=_DN()}function clkThaw(){if(FZS){FZA+=_DN()-FZS;FZS=0}}
-const NP=12,CFG={wacc:.75,fp:.1,ev:.07,skG:1,skE:1,dk:6,iw:.6,ifp:.2,lw:.5,pProt:.3,thrE:.8,norep:0,botsw:.3,barr:9,follow:.7,claim:.6,nok1:1,selfp:0,strict:0,bself:.3,rem:.5};
+const NP=12,CFG={wacc:.75,fp:.1,ev:.07,skG:1,skE:1,dk:6,iw:.6,ifp:.2,lw:.5,pProt:.3,thrE:.65,norep:0,botsw:.3,barr:9,follow:.7,claim:.6,nok1:1,selfp:0,strict:0,bself:.3,rem:.5,nArr:0};
 const R={mikami:'Миками Теру',kira:'Кира',misa:'Миса',l:'L',n:'N',wat:'Ватари',inv:'Следователь'};
 const INFO={
 mikami:'Тетрадь у тебя. Начиная со второй ночи (в первую тетрадь ещё спит) вписываешь имя, причину и детали смерти (каждая причина — один раз). Пока ты на свободе, Кира бессилен. Если тебя арестуют или разоблачат голосованием, тетрадь перейдёт к Кире, но перед этим ты с шансом 1 из 2 успеешь вписать последнее имя: умрёт один из мирных (при приговоре — один из проголосовавших против тебя). Команда знает друг друга. Слежка L покажет тебя подозрительным в 3 случаях из 4. Миса передаёт тебе то, что узнаёт. У вашей команды есть тайный чат.',
-kira:'Пока Миками Теру на свободе, тетрадь у него, а не у тебя, и ты не убиваешь. Пока тетради у тебя нет, слежка L назовёт тебя подозрительным лишь в 1 случае из 10, как и любого мирного. Когда Миками арестуют или разоблачат голосованием, тетрадь перейдёт к тебе, и слежка станет называть тебя подозрительным в 3 случаях из 4. Тогда каждую ночь ты вписываешь в тетрадь имя и причину смерти: выбери из списка или придумай свою и добавь детали — время, место, обстоятельства. Каждая причина годится один раз. Раз за игру можешь подставить игрока: слежка L назовёт его подозрительным. К имени можешь приписать записку жертвы: её найдут в руке (Миками так не умеет, ты умнее). Один раз за игру, когда за столом остаётся 6 игроков или меньше, можно вписать и второе имя. Победа: L и N мертвы, или твоя команда в большинстве. У вашей команды есть тайный чат.',
+kira:'Пока Миками Теру на свободе, тетрадь у него, а не у тебя, и ты не убиваешь. Пока тетради у тебя нет, слежка L назовёт тебя подозрительным лишь в 1 случае из 10, как и любого мирного. Когда Миками арестуют или разоблачат голосованием, тетрадь перейдёт к тебе, и слежка станет называть тебя подозрительным в 3 случаях из 4. Тогда каждую ночь ты вписываешь в тетрадь имя и причину смерти: выбери из списка или придумай свою и добавь детали — время, место, обстоятельства. Каждая причина годится один раз. Каждую ночь, даже пока тетради у тебя нет, можешь подставить одного игрока: этой ночью слежка L и наблюдение следователей в 100% случаев назовут его подозрительным. К имени можешь приписать записку жертвы: её найдут в руке (Миками так не умеет, ты умнее). Один раз за игру, когда за столом остаётся 6 игроков или меньше, можно вписать и второе имя. Победа: L и N мертвы, или твоя команда в большинстве. У вашей команды есть тайный чат.',
 misa:'Ты знаешь Киру. Раз за игру можешь увидеть роль любого игрока, но глаза шинигами заберут твою жизнь в конце ближайшего дня. Кира узнает увиденное этой же ночью. Если L арестует тебя, Рем с шансом 1 из 2 отомстит: L умрёт (Ватари один раз прикроет его). У вашей команды есть тайный чат.',
-l:'Каждую ночь делаешь одно из двух: защищаешь игрока (тетрадь по нему не сработает) или следишь за ним. Мирный игрок кажется подозрительным в 1 случае из 10. Миками, Миса и Кира с тетрадью кажутся подозрительными в 3 случаях из 4, а Кира без тетради, как и мирный, лишь в 1 из 10. Защита и слежка без лимита. Днём один раз за игру можешь арестовать (кнопка только у тебя): угадал Киру — победа; арестовал Мису или Миками — они выбывают, но арест тратится; выбрал мирного — выбываешь сам, и арест тоже тратится. За арестованную Мису в половине случаев мстит Рем и убивает L. Ты знаешь, кто Ватари. Он знает тебя и один раз примет удар вместо тебя.',
-n:'Ты преемник L. Раз за игру ночью можешь подменить Тетрадь смерти: тот, у кого она сейчас (Миками Теру, а если он выбыл, то Кира), этой ночью никого не убьёт. Кто именно держит тетрадь, ты не узнаешь. Если L погибнет, ты станешь им и получишь его навыки, в том числе арест, если он не был потрачен. Узнаешь об этом ночью.',
-wat:'Ты знаешь, кто L, а L знает тебя. Если тетрадь нацелится на L, ты один раз умрёшь вместо него, и причина смерти будет та, что предназначалась ему. Если L защищён, тетрадь не сработает вовсе.',
+l:'Каждую ночь делаешь одно из двух: защищаешь игрока (тетрадь по нему не сработает) или следишь за ним. Мирный игрок кажется подозрительным в 1 случае из 10. Миками, Миса и Кира с тетрадью кажутся подозрительными в 3 случаях из 4, а Кира без тетради, как и мирный, лишь в 1 из 10. Защита и слежка без лимита. Днём один раз за игру можешь арестовать (кнопка только у тебя): угадал Киру — победа; арестовал Мису или Миками — они выбывают, но арест тратится; выбрал мирного — ничего не случится, ты остаёшься в игре, но арест тратится. За арестованную Мису в половине случаев мстит Рем и убивает L. Ты знаешь, кто Ватари. Он знает тебя и один раз примет удар вместо тебя.',
+n:'Ты преемник L. Раз за игру ночью можешь подменить Тетрадь смерти: тот, у кого она сейчас (Миками Теру, а если он выбыл, то Кира), этой ночью никого не убьёт. Кто именно держит тетрадь, ты не узнаешь. Если L погибнет, ты станешь им и получишь его навыки, в том числе арест, если он не был потрачен. Узнаешь об этом ночью. Пока жив Ватари и не потратил прикрытие, он один раз закроет собой и тебя, как закрывал бы L.',
+wat:'Ты знаешь, кто L, а L знает тебя. Если тетрадь нацелится на L, ты один раз умрёшь вместо него, и причина смерти будет та, что предназначалась ему. Если L защищён, тетрадь не сработает вовсе. Если L уже мёртв, так же ты один раз закроешь собой его преемника N, ставшего L (прикрытие одно на двоих).',
 inv:'О ролях ты ничего не знаешь. Слушай, спорь, голосуй. Раз за игру ночью можешь установить наружное наблюдение за игроком: подозрительным он покажется Миками, Мисе и Кире с тетрадью в 3 случаях из 5, остальным в 1 из 5.'};
 const CAUSES=['Сердечный приступ','Несчастный случай','Исчезновение','Самоубийство','Повешение','Утопление','Падение с высоты','Отравление','ДТП','Пожар','Удар током','Удушье'];
 let S={ph:'home'},ac=null,CUR=null,GK=null,GID='',LH='',BT=0,nbS=0,DXT=0;
@@ -1120,6 +1120,8 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a
 const al=()=>S.alive.map((a,i)=>a?i:-1).filter(i=>i>=0);
 const N=i=>esc(S.names[i]);
 const eff=i=>S.roles[i]=='n'&&S.nUp?'l':S.roles[i];
+/* под прикрытием Ватари: L, а если L мёртв, то его преемник N (не ждём флага nUp: достаточно, что L выбыл) */
+const wCover=x=>S.roles[x]=='l'||(S.roles[x]=='n'&&(S.nUp||!S.alive[ix('l')]));
 const ix=r=>S.roles.indexOf(r);
 const evil=r=>r=='kira'||r=='misa'||r=='mikami';
 /* шанс, что слежка L назовёт игрока подозрительным: Миками, Миса и Кира с тетрадью — wacc (75%); мирные и Кира без тетради — fp (10%); подставленный — всегда */
@@ -1148,7 +1150,7 @@ const direct=()=>LOC().length==1;
 const isBot=i=>!!(SEATS[i]&&SEATS[i].bot);
 const needsPass=i=>!rseat(i)&&!isBot(i)&&!direct();
 function mkQ(all){S.q={};S.cs=null;(all?[...Array(NP).keys()]:al()).forEach(i=>S.q[i]={t:null,t2:null,c:'',d:'',f:null,lm:0,lr:null,seen:null,ir:null,done:0,st:0,dl:0})}
-function ready(i){if(S.ph!='night')return true;const r=S.roles[i];if(!evil(r)||r=='misa')return true;const m=ix('misa');return !(S.alive[m]&&S.q[m]&&!S.q[m].done)}
+function ready(i){if(S.ph!='night')return true;const r=S.roles[i];if(eff(i)=='l'||r=='inv'&&!S.iu[i]){const k=ix('kira');return !(S.alive[k]&&S.q[k]&&!S.q[k].done)}if(!evil(r)||r=='misa')return true;const m=ix('misa');return !(S.alive[m]&&S.q[m]&&!S.q[m].done)}
 function beginSeat(i){const q=S.q[i];q.st=1;q.dl=Date.now()+ttFor(i)*1000}
 function openGates(){if(!S.q)return;for(const k of Object.keys(S.q)){const i=+k,q=S.q[i];if(!q.done&&!q.dl&&!needsPass(i)&&ready(i))beginSeat(i)}}
 function stt(){const q=Q();if(!q)return;q.st=1;if(!q.dl&&ready(CUR))q.dl=Date.now()+ttFor(CUR)*1000;draw()}
@@ -1175,7 +1177,7 @@ night:i=>{const q=S.q[i],r=eff(i),h=`<p class=sub>Ночь ${S.round}</p>`;
  if(q.swd)return h+swapDone;
  if(writerOf(i)&&CFG.nok1&&S.round==1)return h+`<div class="card paper"><h2>Тетрадь молчит</h2><p>В первую ночь тетрадь ещё не пробудилась. Имя вписывать рано.</p><button class=p onclick="fin()">Скрыть</button></div>`;
  if(writerOf(i)){const t=al().filter(j=>!evil(S.roles[j])),ok=q.t!=null&&q.c.trim()&&!usedC(q.c);
-  return h+`<div class="card paper"><h2>Впиши имя</h2>${pick(t,q.t,'selT')}${r=='kira'&&dkOK()?`<h2>Второе имя</h2><p class=sub>Игроков осталось мало: тетрадь возьмёт и вторую жертву. Только один раз за игру, по желанию.</p>${pick(t.filter(j=>j!=q.t),q.t2,'selT2')}`:''}<h2>Причина смерти</h2><div class=pl>${CAUSES.map(c=>{const u=S.used.includes(c);return `<button class="${q.c==c?'sel':''} ${u?'used':''}" ${u?'disabled':''} onclick="Q().c='${c}';draw()">${c}</button>`}).join('')}</div><input placeholder="…или напиши свою" value="${esc(q.c)}" maxlength=40><input placeholder="Детали: время, место, обстоятельства" value="${esc(q.d)}" maxlength=90>${r=='kira'?`<input placeholder="Записка жертвы (по желанию): только Кира так умеет" value="${esc(q.n||'')}" maxlength=70>`:''}${S.fu||r!='kira'?'':`<h2>Подставить игрока</h2><p class=sub>Один раз. Слежка L назовёт его подозрительным.</p>${pick(al().filter(j=>j!=i),q.f,'selF')}`}<button id=kb class=p ${ok?'':'disabled'} onclick="writeDone()">Записать</button></div>`}
+  return h+`<div class="card paper"><h2>Впиши имя</h2>${pick(t,q.t,'selT')}${r=='kira'&&dkOK()?`<h2>Второе имя</h2><p class=sub>Игроков осталось мало: тетрадь возьмёт и вторую жертву. Только один раз за игру, по желанию.</p>${pick(t.filter(j=>j!=q.t),q.t2,'selT2')}`:''}<h2>Причина смерти</h2><div class=pl>${CAUSES.map(c=>{const u=S.used.includes(c);return `<button class="${q.c==c?'sel':''} ${u?'used':''}" ${u?'disabled':''} onclick="Q().c='${c}';draw()">${c}</button>`}).join('')}</div><input placeholder="…или напиши свою" value="${esc(q.c)}" maxlength=40><input placeholder="Детали: время, место, обстоятельства" value="${esc(q.d)}" maxlength=90>${r=='kira'?`<input placeholder="Записка жертвы (по желанию): только Кира так умеет" value="${esc(q.n||'')}" maxlength=70>`:''}${r!='kira'?'':`<h2>Подставить игрока</h2><p class=sub>Каждую ночь, по желанию. Этой ночью слежка точно назовёт его подозрительным.</p>${pick(al().filter(j=>j!=i),q.f,'selF')}`}<button id=kb class=p ${ok?'':'disabled'} onclick="writeDone()">Записать</button></div>`}
  if(r=='misa'&&(!S.misaUsed||q.seen!=null)){if(q.seen!=null)return h+`<div class=card>${EYE}<p class=sub>Глаза шинигами видят:</p><div class=big>${N(q.seen)}</div><div class=role>${R[S.roles[q.seen]]}</div><button class=p onclick="fin()">Запомнил</button></div>`;
   return h+`<div class=card><h2>Глаза шинигами</h2><p>Узнать роль игрока? Ты умрёшь в конце ближайшего дня, а Кира узнает увиденное этой же ночью.</p>${pick(al().filter(j=>j!=i),null,'misaSee')}<button onclick="fin()">Не сейчас</button></div>`}
  if(r=='l'){if(q.lr)return h+`<div class=card><p class=sub>Слежка показала:</p><div class=big>${N(q.lr[0])}</div><div class=role>${q.lr[1]?'подозрителен':'выглядит чисто'}</div><button class=p onclick="fin()">Запомнил</button></div>`;
@@ -1185,8 +1187,9 @@ night:i=>{const q=S.q[i],r=eff(i),h=`<p class=sub>Ночь ${S.round}</p>`;
  if(r=='n'){if(q.lm==3)return h+swapCard('Q().lm=0;draw()');return h+`<div class=card><p class=sub>Ночью ты слушаешь, как где-то скрипит перо…</p>${S.sw||(CFG.nok1&&S.round==1)?'':'<button onclick="Q().lm=3;draw()">Подмена Тетради</button>'}<button class=p onclick="fin()">Скрыть</button></div>`}
  if(r=='inv'&&(!S.iu[i]||q.ir)){if(q.ir)return h+`<div class=card><p class=sub>Наблюдение показало:</p><div class=big>${N(q.ir[0])}</div><div class=role>${q.ir[1]?'подозрителен':'выглядит чисто'}</div><button class=p onclick="fin()">Запомнил</button></div>`;
   return h+`<div class=card><h2>Наружное наблюдение</h2><p class=sub>Раз за игру. Выбери, за кем последить: результат верен не всегда.</p>${pick(al().filter(j=>j!=i),null,'invWatch')}<button onclick="fin()">Не сейчас</button></div>`}
+ if(r=='kira')return h+`<div class=card><h2>Подставить игрока</h2><p class=sub>Тетрадь у Миками Теру. Ты ждёшь своего часа, но уже можешь путать следствие: этой ночью слежка точно назовёт выбранного игрока подозрительным.</p>${pick(al().filter(j=>j!=i),q.f,'selF')}<button class=p onclick="frameDone()">${q.f!=null?'Подставить':'Никого не подставлять'}</button></div>`;
  const w=r=='wat'&&S.alive[ix('l')]?`<p>Твой подопечный, L: <b>${N(ix('l'))}</b></p>`:'';
- return h+`<div class=card><p class=sub>Ночью ты спишь. Где-то скрипит перо…</p>${w}${r=='kira'?'<p>Тетрадь у Миками Теру. Ты ждёшь своего часа.</p>':''}<button class=p onclick="fin()">Скрыть</button></div>`},
+ return h+`<div class=card><p class=sub>Ночью ты спишь. Где-то скрипит перо…</p>${w}<button class=p onclick="fin()">Скрыть</button></div>`},
 vote:i=>{const q=S.q[i];if(q.done)return waitCard();if(needsPass(i)&&!q.st)return pass(i,'Я готов','Q().st=1;stt()');
  return `<p class=sub>Голосование</p><div class=card><h2>Кто Кира?</h2>${pick(al().filter(j=>j!=i),null,'castVote')}<button onclick="castVote(-1)">Воздержаться</button></div>`}
 };
@@ -1196,22 +1199,25 @@ function dayHtml(o){const d=S.dead!=null;
 <div class="card paper">${body}</div>
 ${S.ev?`<div class="card ev"><svg class=ap2 viewBox="0 0 100 110"><use href="#ap"/></svg>${esc(S.ev)}</div>`:''}${S.ar?`<div class="card ev">${esc(S.ar)}</div>`:''}${o.nn?'<div class="card ev">L мёртв. Теперь L — это ты: защита и слежка без лимита, а арест твой, если прежний L его не потратил.</div>':''}${status()}<p class=sub>Спорьте вслух или в чате. Когда время выйдет, начнётся голосование.</p>
 ${o.arrest?`<button onclick="arrestGo()">Арест</button>`:''}${o.decoy?`<button onclick="decoyGo()">Арест</button>`:''}${o.host?`<button onclick="more()">Ещё минуту</button><button class=p onclick="startVote()">К голосованию</button>`:''}`}
-const arrestHtml=i=>`<div class=card><h2>${N(i)}, на кого указываешь?</h2><p class=sub>Угадаешь Киру — победа. Мису или Миками арестуешь — они выбывают, но арест потратится (за Мису может отомстить Рем). Ошибёшься на мирном — выбываешь.</p>${pick(al().filter(j=>j!=i),null,'arrest2')}<button onclick="arrestCancel()">Отмена</button></div>`;
+const arrestHtml=i=>`<div class=card><h2>${N(i)}, на кого указываешь?</h2><p class=sub>Угадаешь Киру — победа. Мису или Миками арестуешь — они выбывают, но арест потратится (за Мису может отомстить Рем). Ошибёшься на мирном — ничего не случится, но арест потратится.</p>${pick(al().filter(j=>j!=i),null,'arrest2')}<button onclick="arrestCancel()">Отмена</button></div>`;
 const pubArrest=()=>`<p class=sub>Арест</p><div class=card><div class=scn data-k=wait></div><div class=big>L принимает решение…</div></div>${status()}`;
 const decoyPick=()=>`<div class=card><h2>Кто объявляет арест?</h2><p class=sub>Только местные игроки. Если это не L, арест недействителен.</p>${pick(LOC().filter(i=>S.alive[i]),null,'arrest1')}<button onclick="arrestCancel()">Назад</button></div>`;
-const resultHtml=h=>`<div class=card><h2>Итоги голосования</h2>${Object.entries(S.vt).map(([a,b])=>`<div>${N(a)} → ${N(b)}</div>`).join('')}${S.abst&&S.abst.length?`<div class=sub>Воздержались: ${S.abst.map(N).join(', ')}</div>`:''}<hr style="border-color:var(--line)">${S.out==null?'<p>Мнения разошлись. Никто не выбыл.</p>':`<div class=stamp>ПРИГОВОРЁН</div><p><b>${N(S.out)}</b> выбывает. Роль: <b>${R[S.roles[S.out]]}</b>.</p>`}${S.extra?`<p>${S.extra}</p>`:''}${h?'<button class=p onclick="after()">Дальше</button>':'<p class=sub>Дальше решит хозяин.</p>'}</div>`;
+const resultHtml=h=>`<div class=card><h2>Итоги голосования</h2>${Object.entries(S.vt).map(([a,b])=>`<div>${N(a)} → ${N(b)}</div>`).join('')}${S.abst&&S.abst.length?`<div class=sub>Воздержались: ${S.abst.map(N).join(', ')}</div>`:''}<hr style="border-color:var(--line)">${S.out==null?'<p>Никто не проголосовал. Никто не выбыл.</p>':`<div class=stamp>ПРИГОВОРЁН</div><p><b>${N(S.out)}</b> выбывает. Роль: <b>${R[S.roles[S.out]]}</b>.</p>`}${S.extra?`<p>${S.extra}</p>`:''}${h?'<button class=p onclick="after()">Дальше</button>':'<p class=sub>Дальше решит хозяин.</p>'}</div>`;
 const endHtml=h=>`<h1>${S.w=='peace'?'КИРА ПОЙМАН':'НОВЫЙ МИР'}</h1><p class=sub>${esc(S.why)}</p><div class=card><h2>Кто кем был</h2>${S.names.map((n,i)=>`<div class="${S.alive[i]?'':'tag dead'}">${esc(n)} — <b>${R[S.roles[i]]}</b></div>`).join('')}${h?stLine():''}${h?'<button class=p onclick="again()">Сыграть снова</button>':'<p class=sub>Ждём, пока хозяин начнёт новую партию.</p>'}</div>`;
 const carousel=()=>{const ok=S.cs!=null&&S.q[S.cs]&&!S.q[S.cs].done;return `<div class=card><p class=sub>${PHN[S.ph]}${S.ph=='night'?' '+S.round:''}</p><h2>Кто сейчас за устройством?</h2><div class=pl>${LOC().filter(i=>S.q[i]).map(i=>`<button class="${S.cs===i?'sel':''}" ${S.q[i].done?'disabled':''} onclick="pickSeat(${i})">${N(i)}${S.q[i].done?' ✓':''}</button>`).join('')}</div><button class=p ${ok?'':'disabled'} onclick="contSeat()">Продолжить${ok?' — '+N(S.cs):''}</button><p class=sub>Остальные ходят на своих устройствах. Выбери своё имя и нажми «Продолжить».</p></div>`};
 /* ---- ход игры ---- */
 function start(){if(!HOST)return;const loc=[...document.querySelectorAll('#app [data-ln]')].map(e=>e.value.trim());let k=0;while(SEATS.length<NP){if(BOTS)SEATS.push({n:botName(),p:null,on:true,bot:true});else SEATS.push({n:loc[k++]||'Игрок '+(SEATS.length+1),p:null,on:true})}
  const names=SEATS.map(s=>s.n);CHP=[];CHK=[];RIC={};
- S={ph:'',names,roles:shuffle(['kira','misa','mikami','l','n','wat',...Array(NP-6).fill('inv')]),alive:Array(NP).fill(true),round:0,used:[],dku:0,misaUsed:0,arrest:0,iu:{},lpt:null,sw:0,fu:0,fr:null,wu:0,nUp:0,nNew:0,dm:{},gid:Date.now(),q:{},lc:null,vt:{},vw:{},night:{},pt:null,mi:null,a:null};
+ S={ph:'',names,roles:shuffle(['kira','misa','mikami','l','n','wat',...Array(NP-6).fill('inv')]),alive:Array(NP).fill(true),round:0,used:[],dku:0,misaUsed:0,arrest:0,iu:{},lpt:null,sw:0,fr:null,wu:0,nUp:0,nNew:0,dm:{},gid:Date.now(),q:{},lc:null,vt:{},vw:{},night:{},pt:null,mi:null,a:null};
  dvApply();botInit();mkQ(1);S.ph='reveal';beginAll();go('reveal',{})}
 function beginAll(){for(const k of Object.keys(S.q)){const i=+k;if(!needsPass(i)&&ready(i))beginSeat(i)}}
-function night(){S.round++;S.night={};S.lpt=S.pt;S.pt=null;S.mi=null;S.lc=null;S.dead=null;S.dead2=null;mkQ(0);S.ph='night';beginAll();go('night',{})}
-function selT(j){const q=Q();if(q&&!q.done&&S.alive[j]){q.t=j;if(q.t2===j)q.t2=null;draw()}}function selT2(j){const q=Q();if(q&&!q.done&&S.alive[j]&&j!=q.t&&!evil(S.roles[j])&&eff(CUR)=='kira'&&dkOK()){q.t2=q.t2===j?null:j;draw()}}function selF(j){const q=Q();if(q){q.f=q.f===j?null:j;draw()}}
+function night(){S.round++;S.fr=null;S.night={};S.lpt=S.pt;S.pt=null;S.mi=null;S.lc=null;S.dead=null;S.dead2=null;mkQ(0);S.ph='night';beginAll();go('night',{})}
+function selT(j){const q=Q();if(q&&!q.done&&S.alive[j]){q.t=j;if(q.t2===j)q.t2=null;draw()}}function selT2(j){const q=Q();if(q&&!q.done&&S.alive[j]&&j!=q.t&&!evil(S.roles[j])&&eff(CUR)=='kira'&&dkOK()){q.t2=q.t2===j?null:j;draw()}}function selF(j){const q=Q();if(q&&!q.done&&S.ph=='night'&&S.roles[CUR]=='kira'&&S.alive[j]&&j!=CUR){q.f=q.f===j?null:j;draw()}}
+/* подстава Киры: каждую ночь один игрок, действует до конца этой ночи */
+function applyF(i){const q=S.q&&S.q[i];if(S.ph=='night'&&q&&S.roles[i]=='kira'&&q.f!=null&&q.f!=i&&S.alive[q.f])S.fr=q.f}
+function frameDone(){const q=Q();if(!q||q.done||S.ph!='night'||S.roles[CUR]!='kira')return draw();applyF(CUR);fin()}
 function writeDone(){const q=Q();if(!q||q.done||!writerOf(CUR)||S.ph!='night')return draw();if(q.t==null||!S.alive[q.t]||evil(S.roles[q.t])||!q.c.trim()||usedC(q.c))return draw();
- S.night={v:q.t,v2:q.t2!=null&&eff(CUR)=='kira'&&dkOK()&&S.alive[q.t2]&&!evil(S.roles[q.t2])&&q.t2!=q.t?q.t2:null,c:q.c.trim(),d:q.d.trim()||botDetail(),n:eff(CUR)=='kira'?String(q.n||'').trim().slice(0,70):'',by:CUR};S.used.push(S.night.c);if(S.night.v2!=null)S.dku=1;if(q.f!=null&&!S.fu&&eff(CUR)=='kira'){S.fr=q.f;S.fu=1}fin()}
+ S.night={v:q.t,v2:q.t2!=null&&eff(CUR)=='kira'&&dkOK()&&S.alive[q.t2]&&!evil(S.roles[q.t2])&&q.t2!=q.t?q.t2:null,c:q.c.trim(),d:q.d.trim()||botDetail(),n:eff(CUR)=='kira'?String(q.n||'').trim().slice(0,70):'',by:CUR};S.used.push(S.night.c);if(S.night.v2!=null)S.dku=1;applyF(CUR);fin()}
 function lAct(j){const q=Q();if(!q||q.done||eff(CUR)!='l'||!S.alive[j]||(j==CUR&&!(q.lm==1&&CFG.selfp)))return;
  if(q.lm==1){if(CFG.norep&&S.lpt===j)return draw();S.pt=j;fin()}else if(q.lm==2){q.lr=[j,Math.random()<susP(j)];draw()}}
 function misaSee(j){const q=Q();if(!q||q.done||S.roles[CUR]!='misa'||S.misaUsed||!S.alive[j]||j==CUR)return;S.misaUsed=S.round;q.seen=j;S.mi={kira:[j,S.roles[j]],mikami:[j,S.roles[j]]};draw()}
@@ -1219,14 +1225,14 @@ function misaSee(j){const q=Q();if(!q||q.done||S.roles[CUR]!='misa'||S.misaUsed|
 const susI=j=>{if(S.fr===j)return 1;const r=S.roles[j];return r=='misa'||r=='mikami'||r=='kira'&&!S.alive[ix('mikami')]?CFG.iw:CFG.ifp};
 function invWatch(j){const q=Q();if(!q||q.done||S.ph!='night'||S.roles[CUR]!='inv'||S.iu[CUR]||!S.alive[j]||j==CUR)return;S.iu[CUR]=S.round;q.ir=[j,Math.random()<susI(j)];draw()}
 function swapBook(){const q=Q();if(!q||q.done||S.ph!='night'||S.roles[CUR]!='n'||S.sw||(CFG.nok1&&S.round==1))return draw();S.sw=S.round;q.swd=1;draw()}
-function promote(){if(!S.alive[ix('l')]&&S.alive[ix('n')]&&!S.nUp){S.nUp=1;S.nNew=1}}
+function promote(){if(!S.alive[ix('l')]&&S.alive[ix('n')]&&!S.nUp){S.nUp=1;S.nNew=1;if(CFG.nArr&&S.arrest)S.arrest=0}}
 function resolve(){const n=CFG.nok1&&S.round==1?{}:(S.night||{});let t=n.v!=null?n.v:null,t2=n.v2!=null?n.v2:null;S.sil=t==null;const wi=ix('wat'),blk=x=>S.sw===S.round||S.pt===x;
- if(t!=null){if(blk(t))t=null;else if(eff(t)=='l'&&S.alive[wi]&&!S.wu){S.wu=1;t=wi}}
- if(t2!=null){if(blk(t2))t2=null;else if(eff(t2)=='l'&&S.alive[wi]&&!S.wu){S.wu=1;t2=wi}}
+ if(t!=null){if(blk(t))t=null;else if(wCover(t)&&S.alive[wi]&&!S.wu){S.wu=1;t=wi}}
+ if(t2!=null){if(blk(t2))t2=null;else if(wCover(t2)&&S.alive[wi]&&!S.wu){S.wu=1;t2=wi}}
  if(t2===t||(t2!=null&&!S.alive[t2]))t2=null;if(t==null&&t2!=null){t=t2;t2=null}
  S.dead=t;S.dead2=t2;[t,t2].forEach(x=>{if(x!=null){S.alive[x]=false;S.dm[x]='note'}});if(t!=null)hit();S.nNew=0;promote();const w=win();if(w)return end(w[0],w[1]);S.ev=event();S.a=null;S.q={};chatMark('День '+S.round);go('day',{te:Date.now()+(S.fog?12e4:24e4),ar:'',ast:0})}
 function event(){S.fog=S.moon=0;S.evd=null;if(Math.random()>=CFG.ev)return null;const a=al(),k=ix('kira'),o=a.filter(j=>j!=k);
- const E=[()=>{const j=o[Math.random()*o.length|0];S.evd={t:'nk',j};return `Рюк шепчет: «${S.names[j]} — не Кира».`},()=>(S.fog=1,'Туман над Токио. На обсуждение вдвое меньше времени.'),()=>(S.moon=1,'Кровавая луна: при ничьей выбывает случайный из лидеров.'),()=>'Рюк грызёт яблоко и хохочет: «Как же забавно вы ищете друг друга».'];
+ const E=[()=>{const j=o[Math.random()*o.length|0];S.evd={t:'nk',j};return `Рюк шепчет: «${S.names[j]} — не Кира».`},()=>(S.fog=1,'Туман над Токио. На обсуждение вдвое меньше времени.'),()=>(S.moon=1,'Кровавая луна над Токио. Тетрадь голодна, и тени шепчутся.'),()=>'Рюк грызёт яблоко и хохочет: «Как же забавно вы ищете друг друга».'];
  if(a.length>=5)E.push(()=>{const l=shuffle([k,...shuffle(o.slice()).slice(0,3)]);S.evd={t:'in',l};return `Рюк хихикает: «Кира среди ${l.map(j=>S.names[j]).join(', ')}».`});
  return E[Math.random()*E.length|0]()}
 function win(){const k=ix('kira'),l=ix('l'),n=ix('n');if(!S.alive[k])return['peace','Кира выявлен и больше не пишет в тетрадь.'];if(!S.alive[l]&&!S.alive[n])return['kira','L мёртв, а преемника у него не осталось. Никто больше не остановит Киру.'];const t=al().filter(j=>evil(S.roles[j])).length;if(CFG.strict?t>al().length-t:t>=al().length-t)return['kira','Команда Киры сравнялась с остальными: переубеждать уже некого.']}
@@ -1244,24 +1250,24 @@ function arrest1(j){if(S.ph!='arrest')return;if(lSeat()!==j||!S.alive[j])return 
 function arrestCancel(){backDay()}
 /* канон: пойманный Миками до последнего пытался писать в тетрадь. Выбывая, он с шансом lw успевает вписать ещё одно имя: при приговоре умирает кто-то из проголосовавших против него, при аресте любой мирный. Ватари по-прежнему закрывает L */
 function lastWrite(how){if(Math.random()>=CFG.lw)return '';const t=al().filter(j=>!evil(S.roles[j]));if(!t.length)return '';let pool=t;if(how=='vote'){const v=t.filter(j=>S.vt[j]==S.out);if(v.length)pool=v}
- let x=pool[Math.random()*pool.length|0];const wi=ix('wat');if(eff(x)=='l'&&S.roles[x]!='wat'&&S.alive[wi]&&!S.wu){S.wu=1;x=wi}
+ let x=pool[Math.random()*pool.length|0];const wi=ix('wat');if(wCover(x)&&S.roles[x]!='wat'&&S.alive[wi]&&!S.wu){S.wu=1;x=wi}
  S.alive[x]=false;S.dm[x]='note';hit();return ` Но Миками успел вписать последнее имя: ${N(x)} умирает.`}
 function remStrike(L){const wi=ix('wat');let x=L;if(S.alive[wi]&&!S.wu){S.wu=1;x=wi}S.alive[x]=false;S.dm[x]='note';hit();return ` Но Рем, шинигами Мисы, мстит за неё: ${N(x)} умирает${x==wi?' вместо L':''}.`}
 function arrest2(j){const L=S.a;if(S.ph!='arrest'||L==null||CUR!==L||!S.alive[j]||j==L)return;const r=S.roles[j];S.adl=0;S.a=null;
  if(r=='kira')return end('peace',`L арестовал Киру — ${S.names[j]}.`);
  S.arrest=1;
  if(r=='mikami'||r=='misa'){S.alive[j]=false;S.dm[j]='arrest';hit();const lw=r=='mikami'?lastWrite('arrest'):'',rm=r=='misa'&&Math.random()<CFG.rem?remStrike(L):'';promote();const w=win();if(w)return end(w[0],w[1]);return backDay(r=='mikami'?`${S.names[j]} оказался Миками Теру. Его арестовали, и тетрадь перешла к Кире. Арест у L потрачен.${lw}`:`${S.names[j]} оказалась Мисой. Её арестовали. Арест у L потрачен.${rm}`)}
- S.alive[L]=false;S.dm[L]='arrest';hit();promote();const w=win();w?end(w[0],w[1]):backDay(`${S.names[L]} арестовал не того и выбывает.`)}
+ backDay(`${S.names[L]} арестовал не того. Арест потрачен, но L остаётся в игре.`)}
 function startVote(){if(S.ph!='day')return;S.vt={};S.vw={};S.lc=null;mkQ(0);S.ph='vote';beginAll();go('vote',{})}
 function castVote(j){const q=Q();if(!q||q.done||S.ph!='vote')return;if(j>=0&&S.alive[j]&&j!=CUR){S.vt[CUR]=j;S.vw[CUR]=1}fin()}
-function tally(){S.abst=al().filter(i=>S.vt[i]==null);const c={};Object.entries(S.vt).forEach(([v,t])=>c[t]=(c[t]||0)+S.vw[v]);const m=Math.max(...Object.values(c)),top=Object.keys(c).filter(k=>c[k]==m);S.out=null;if(top.length>1&&S.moon)top.splice(0,top.length,top[Math.random()*top.length|0]);if(top.length==1){S.out=+top[0];S.alive[S.out]=false;S.dm[S.out]='vote';hit()}
- const mi=ix('misa');S.extra='';if(S.misaUsed&&S.round==S.misaUsed&&S.alive[mi]){S.alive[mi]=false;S.dm[mi]='eyes';S.extra=`${N(mi)} (Миса) расплачивается за глаза шинигами и умирает.`}if(S.out!=null&&S.roles[S.out]=='mikami')S.extra+=' Тетрадь перешла к Кире.'+lastWrite('vote');promote();botLearn();S.q={};S.rt=Date.now()+25000;go('result',{})}
+function tally(){S.abst=al().filter(i=>S.vt[i]==null);const c={};Object.entries(S.vt).forEach(([v,t])=>c[t]=(c[t]||0)+S.vw[v]);const m=Math.max(...Object.values(c)),top=Object.keys(c).filter(k=>c[k]==m);S.out=null;S.tn=top.length>1?top.length:0;if(top.length>1)top.splice(0,top.length,top[Math.random()*top.length|0]);if(top.length==1){S.out=+top[0];S.alive[S.out]=false;S.dm[S.out]='vote';hit()}
+ const mi=ix('misa');S.extra='';if(S.misaUsed&&S.round==S.misaUsed&&S.alive[mi]){S.alive[mi]=false;S.dm[mi]='eyes';S.extra=`${N(mi)} (Миса) расплачивается за глаза шинигами и умирает.`}if(S.out!=null&&S.roles[S.out]=='mikami')S.extra+=' Тетрадь перешла к Кире.'+lastWrite('vote');if(S.tn&&S.out!=null)S.extra=(S.extra?S.extra+' ':'')+'Ничья: выбывшего назвал жребий.';promote();botLearn();S.q={};S.rt=Date.now()+25000;go('result',{})}
 function after(){if(S.ph!='result')return;const w=win();w?end(w[0],w[1]):night()}
 /* несколько действий ботов за один тик дают одну перерисовку, а не десять */
 let BATCH=0,DIRTY=0;
 function gtick(){BATCH=1;try{gtick0()}finally{BATCH=0;if(DIRTY){DIRTY=0;draw()}}}
 function gtick0(){if(!HOST||!S.names||S.ph=='home')return;const n=Date.now();botTick(n);
- if(SIM.includes(S.ph)&&S.q){openGates();let ch=0;for(const k of Object.keys(S.q)){const q=S.q[k];if(!q.done&&q.dl&&n>q.dl){q.done=1;q.to=1;if(S.lc==+k)S.lc=null;ch=1}}if(ch){openGates();if(!chkPhase())draw()}}
+ if(SIM.includes(S.ph)&&S.q){openGates();let ch=0;for(const k of Object.keys(S.q)){const q=S.q[k];if(!q.done&&q.dl&&n>q.dl){applyF(+k);q.done=1;q.to=1;if(S.lc==+k)S.lc=null;ch=1}}if(ch){openGates();if(!chkPhase())draw()}}
  else if(S.ph=='day'&&S.te&&n>S.te+1500)startVote();
  else if(S.ph=='result'&&S.rt&&n>S.rt)after();
  else if(S.ph=='arrest'&&S.adl&&n>S.adl)arrestCancel()}
@@ -1393,23 +1399,23 @@ const RULES=`<div class=card><h2>Правила</h2>
 <li><b>Боты:</b> свободные места может занять бот: он ходит, спорит в чате и голосует сам. Хозяин переключает «боты / люди на этом устройстве» в комнате.</li></ul></details>
 <details><summary>Ход игры</summary><ul>
 <li><b>Роли:</b> раздаются одновременно, каждый видит только свою. Кнопка «Роль» внизу слева напомнит её.</li>
-<li><b>Ночь:</b> все ходят одновременно, на ход 30 секунд (45 у пишущего тетрадь). Ночь кончается, когда все походили или вышло время. Миками и Кира ходят после Мисы: она успевает передать им то, что узнала. В первую ночь тетрадь ещё спит, никто не умирает, а подмена N недоступна.</li>
+<li><b>Ночь:</b> все ходят одновременно, на ход 30 секунд (45 у пишущего тетрадь). Ночь кончается, когда все походили или вышло время. Миками и Кира ходят после Мисы: она успевает передать им то, что узнала. L и следователи с неиспользованным наблюдением ходят после Киры. В первую ночь тетрадь ещё спит, никто не умирает, а подмена N недоступна.</li>
 <li><b>Тетрадь:</b> пока Миками на свободе, пишет он: имя, причина смерти (каждая причина один раз, можно придумать свою) и детали. Подставлять игроков он не может. Если Миками выбыл, тетрадь у Киры. Вписать можно только мирных.</li>
 <li><b>Утро:</b> объявляют, кто умер, причину и детали. Если смерти нет, тетрадь молчит: имя не вписали, жертва под защитой L или тетрадь подменили. Различить это нельзя.</li>
 <li><b>День:</b> обсуждение 4 минуты (2 при тумане) вслух или в общем чате. Хозяин может добавить минуту или начать голосование раньше.</li>
 <li><b>Арест:</b> днём L нажимает «Арест» и указывает игрока на 30 секунд (если ничего не выбрал, арест отменяется). Время ареста возвращается к обсуждению. Если за одним устройством несколько игроков, хозяин выбирает, кто объявляет арест: у не-L арест недействителен.</li>
-<li><b>Голосование:</b> одновременное и тайное, 30 секунд, можно воздержаться. Больше всех голосов: игрок выбывает, роль открывается. При ничьей никто не выбывает.</li>
+<li><b>Голосование:</b> одновременное и тайное, 30 секунд, можно воздержаться. Больше всех голосов: игрок выбывает, роль открывается. При ничьей выбывающего выбирает жребий среди лидеров. Если никто не проголосовал, никто не выбывает.</li>
 <li><b>Выбывшие</b> смотрят игру со стороны и читают чаты. Общий чат работает только днём, тайный чат команды Киры день и ночь. «Блокнот» хранит личные записи на твоём устройстве.</li></ul></details>
 <details><summary>Роли и способности</summary><ul>
-<li><b>Кира:</b> пока тетрадь у Миками, не убивает, а слежка L видит его как мирного (в 1 случае из 10). Получив тетрадь, пишет сам и для слежки выглядит подозрительным в 3 случаях из 4. Раз за игру может подставить игрока: слежка L назовёт его подозрительным. Один раз за игру, когда за столом 6 игроков или меньше, может вписать и второе имя (причина одна на обоих). К имени может приписать записку жертвы. Это умеет только Кира.</li>
+<li><b>Кира:</b> пока тетрадь у Миками, не убивает, а слежка L видит его как мирного (в 1 случае из 10). Получив тетрадь, пишет сам и для слежки выглядит подозрительным в 3 случаях из 4. Каждую ночь, даже без тетради, может подставить одного игрока: этой ночью слежка L и наблюдение следователей в 100% случаев назовут его подозрительным. Один раз за игру, когда за столом 6 игроков или меньше, может вписать и второе имя (причина одна на обоих). К имени может приписать записку жертвы. Это умеет только Кира.</li>
 <li><b>Миками Теру:</b> пишет в тетрадь со второй ночи. Если его арестуют или осудят, он с шансом 1 из 2 успеет вписать последнее имя: умрёт мирный (при приговоре кто-то из проголосовавших против него), и только потом тетрадь перейдёт к Кире. Слежка L называет его подозрительным в 3 случаях из 4.</li>
 <li><b>Миса:</b> раз за игру видит роль любого игрока, Кира и Миками узнают её в ту же ночь. Миса умирает в конце ближайшего дня. Если L арестует Мису, Рем с шансом 1 из 2 мстит: L умирает (Ватари один раз прикроет его).</li>
-<li><b>L:</b> каждую ночь одно действие на выбор, без лимита: защита (тетрадь по игроку не сработает) или слежка (подозрительным кажутся Миками, Миса и Кира с тетрадью в 75% случаев, мирные и Кира без тетради в 10%). Себя защищать нельзя. Днём один раз за игру арестует: угадал Киру, победа; арестовал Мису или Миками, они выбывают, но арест тратится; выбрал мирного, L выбывает и арест тратится.</li>
-<li><b>N:</b> раз за игру (со второй ночи) подменяет тетрадь: тот, у кого она сейчас (Миками, а если его нет, Кира), этой ночью никого не убьёт. Кто он, N не узнаёт, владелец подмены не замечает. Если L умер, N молча становится L и получает его навыки, включая непотраченный арест.</li>
-<li><b>Ватари:</b> знает L. Если тетрадь нацелится на L, Ватари один раз умрёт вместо него (причина смерти та же). Если L защищён, тетрадь не сработает вовсе.</li>
+<li><b>L:</b> каждую ночь одно действие на выбор, без лимита: защита (тетрадь по игроку не сработает) или слежка (подозрительным кажутся Миками, Миса и Кира с тетрадью в 75% случаев, мирные и Кира без тетради в 10%). Себя защищать нельзя. Днём один раз за игру арестует: угадал Киру, победа; арестовал Мису или Миками, они выбывают, но арест тратится; выбрал мирного, ничего не происходит, L остаётся в игре, но арест тратится.</li>
+<li><b>N:</b> раз за игру (со второй ночи) подменяет тетрадь: тот, у кого она сейчас (Миками, а если его нет, Кира), этой ночью никого не убьёт. Кто он, N не узнаёт, владелец подмены не замечает. Если L умер, N молча становится L и получает его навыки, включая непотраченный арест. Пока жив Ватари и не использовал прикрытие, он закроет собой и N в роли L.</li>
+<li><b>Ватари:</b> знает L. Если тетрадь нацелится на L, Ватари один раз умрёт вместо него (причина смерти та же). Если L защищён, тетрадь не сработает вовсе. Если L уже мёртв, Ватари так же закрывает N, ставшего L. Прикрытие одно на двоих: умер Ватари вместо одного, второго он уже не закроет.</li>
 <li><b>Следователи:</b> раз за игру ночью ставят наружное наблюдение за игроком: подозрительным он покажется, если это Миками, Миса или Кира с тетрадью, в 3 случаях из 5, а остальные в 1 из 5.</li></ul></details>
 <details><summary>Рюк</summary><ul>
-<li>Редко (примерно раз в 14 дней) вмешивается: шепчет, что игрок точно не Кира; называет четверых, среди которых Кира (когда за столом 5 и больше); напускает туман (на обсуждение вдвое меньше времени); зажигает кровавую луну (при ничьей выбывает случайный из лидеров) или просто смеётся.</li></ul></details></div>`;
+<li>Редко (примерно раз в 14 дней) вмешивается: шепчет, что игрок точно не Кира; называет четверых, среди которых Кира (когда за столом 5 и больше); напускает туман (на обсуждение вдвое меньше времени); зажигает кровавую луну (просто мрачная атмосфера) или просто смеётся.</li></ul></details></div>`;
 
 /* ===== СЕТЬ: WebRTC (PeerJS). Без аккаунтов, вход по ссылке #КОД. Хозяин — центр комнаты ===== */
 const PURL=['https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js','https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js'],PX='tetrad-';
@@ -1676,9 +1682,9 @@ const botDetail=()=>`${Math.random()*24|0}:${String(Math.random()*60|0).padStart
 function nSwapP(i){if(!SK(i))return CFG.botsw*.5;const g=al().filter(j=>!evil(S.roles[j])).length,e=al().length-g;let p=.1;
  if(S.misaUsed&&S.round==S.misaUsed+1&&!S.alive[ix('misa')])p=.85;
  if(g-e<=2)p=Math.max(p,.8);else if(g-e<=3)p=Math.max(p,.4);return p}
-/* L решает, кого арестовать: нужен высокий шанс, что это команда Киры (ошибка стоит жизни, а без запасного N — и партии) */
+/* L решает, кого арестовать: нужен высокий шанс, что это команда Киры (ошибка не убивает L, но тратит единственный арест) */
 function botArrestPick(b){const P=lPost(b),o=al().filter(j=>j!=b);let bj=null,bp=0;for(const j of o)if(P[j]&&P[j].e>bp){bp=P[j].e;bj=j}if(bj==null)return null;
- const g=al().filter(j=>!evil(S.roles[j])).length,e=al().length-g,backup=b==ix('l')&&S.alive[ix('n')]&&!S.nUp;let thr=backup?CFG.thrE:CFG.thrE+.12;if(g-e<=2)thr-=.15;
+ const g=al().filter(j=>!evil(S.roles[j])).length,e=al().length-g,backup=b==ix('l')&&S.alive[ix('n')]&&!S.nUp;let thr=CFG.thrE;if(g-e<=2)thr-=.15;
  return bp>=thr?bj:null}
 function botMove(i,q){const r=eff(i),o=al().filter(j=>j!=i);
  if(S.ph=='reveal')return fin();
@@ -1688,6 +1694,7 @@ function botMove(i,q){const r=eff(i),o=al().filter(j=>j!=i);
  if(S.roles[i]=='n'&&!S.sw&&!(CFG.nok1&&S.round==1)&&Math.random()<nSwapP(i)){swapBook();return q.done?0:fin()}
  if(writerOf(i)&&CFG.nok1&&S.round==1)return fin();
  if(writerOf(i))return botWrite(i,q,o);
+ if(r=='kira'){botFrame(i,q,o);frameDone();return q.done?0:fin()}
  if(r=='misa'&&!S.misaUsed)return botMisa(i,q,o);
  if(r=='l')return botL(i,q,o);
  if(r=='inv')return botInv(i,q,o);
@@ -1707,8 +1714,10 @@ function botWrite(i,q,o){const r=eff(i),t=o.filter(j=>!evil(S.roles[j]));if(!t.l
  q.t=smart?wpick(t,wt):t[Math.random()*t.length|0];BK.lastT=q.t;
  if(r=='kira'&&dkOK()){const t2=t.filter(j=>j!=q.t);if(t2.length)q.t2=smart?wpick(t2,wt):t2[Math.random()*t2.length|0]}
  const cs=CAUSES.filter(x=>!usedC(x));q.c=cs.length?cs[Math.random()*cs.length|0]:botCause();q.d=botDetail();
- if(r=='kira'&&!S.fu&&Math.random()<(smart?.7:.5)){const fc=t.filter(j=>j!=q.t&&BK.seen[j]!='l');if(fc.length)q.f=smart?wpick(fc,x=>BK.thr[x]||1):fc[Math.random()*fc.length|0]}
+ if(r=='kira')botFrame(i,q,o);
  writeDone();return q.done?0:fin()}
+/* Кира подставляет каждую ночь мирного: не жертву и не тех, за кем L всё равно не следит (сам L и Ватари, если Миса их открыла) */
+function botFrame(i,q,o){const fc=o.filter(j=>!evil(S.roles[j])&&j!=q.t&&j!=q.t2&&BK.seen[j]!='l'&&BK.seen[j]!='wat');if(fc.length)q.f=SK(i)?wpick(fc,x=>BK.thr[x]||1):fc[Math.random()*fc.length|0]}
 /* Миса: глаза шинигами стоят жизни, поэтому тратит их, когда это окупается: поздняя стадия, угроза вылета или давно пора */
 function botMisa(i,q,o){const t=o.filter(j=>!evil(S.roles[j]));if(!t.length)return fin();const n=al().length,rs=S.round,mine=BK.pub[i]||1,rank=al().filter(j=>(BK.pub[j]||1)>mine).length;let p;
  if(!SK(i))p=rs>=2?(n<=6?.6:.3):.12;
